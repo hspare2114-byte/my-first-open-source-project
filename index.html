@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevToolkit - Free Developer Tools</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      padding: 40px 20px;
+    }
+    main { max-width: 850px; margin: auto; }
+    h1 { color: #70e1c1; font-size: 38px; }
+    p { color: #b8c4d6; }
+    .tool {
+      background: #1d293b;
+      padding: 22px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #40516b;
+      background: #101827;
+      color: white;
+    }
+    button {
+      background: #70e1c1;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    #count { color: #70e1c1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DevToolkit 🛠️</h1>
+    <p>Simple, free tools for developers and creators.</p>
+
+    <section class="tool">
+      <h2>Word & Character Counter</h2>
+      <textarea id="text" placeholder="Type or paste your text here..."></textarea>
+      <p>Words: <strong id="words">0</strong></p>
+      <p>Characters: <strong id="chars">0</strong></p>
+    </section>
+  </main>
+
+  <script>
+    const input = document.getElementById("text");
+
+    input.addEventListener("input", () => {
+      const value = input.value;
+      const words = value.trim() ? value.trim().split(/\s+/).length : 0;
+
+      document.getElementById("words").textContent = words;
+      document.getElementById("chars").textContent = value.length;
+    });
+  </script>
+</body>
+</html>
